@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be Safe Academy - The Lost Network</title>
+<link rel="preload" href="assets/audio-63500670dfa3.mp3" as="audio" type="audio/mpeg">
+<link rel="preload" href="assets/certificate-04c1ffe050b2.png" as="image" type="image/png">
+<style>
+:root{
+  --sand:#e7c987;--sand2:#d2a85a;--old:#b9802f;--dark:#1a0f06;--ink:#2c1708;
+  --gold1:#fff6c4;--gold2:#ffd24a;--gold3:#e3a420;--gold4:#9c6515;--gold5:#5e3a0c;
+  --red:#9a211a;--green:#2e6b3f;--paper:#e9d2a0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#f6e3b0;min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 50% -8%, rgba(255,193,92,.22), transparent 55%),
+    radial-gradient(ellipse at 50% 118%, rgba(120,60,15,.28), transparent 60%),
+    linear-gradient(180deg,#2a1809 0%,#1a0f06 45%,#0a0502 100%);
+  background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 2px, transparent 2px 4px),
+    radial-gradient(circle at 28% 18%, rgba(255,210,120,.06), transparent 42%);
+  mix-blend-mode:overlay;opacity:.5}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  box-shadow:inset 0 0 220px 60px rgba(0,0,0,.7);
+  background:radial-gradient(circle at 50% 38%, transparent 54%, rgba(0,0,0,.5) 100%);
+  animation:torch 6s ease-in-out infinite}
+@keyframes torch{0%,100%{opacity:1}40%{opacity:.9}55%{opacity:1}78%{opacity:.86}}
+button,input{font:inherit}
+.screen{display:none;min-height:100vh;padding:26px 18px 120px;position:relative;z-index:2}
+.screen.active{display:block}
+.shell{max-width:1180px;margin:auto}
+
+.gold-text{
+  background:linear-gradient(180deg,var(--gold1) 0%,var(--gold2) 40%,var(--gold3) 64%,var(--gold4) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #2c1708) drop-shadow(0 0 14px rgba(255,170,40,.3))}
+
+h1{font-size:clamp(28px,5vw,48px);margin:8px 0 6px;text-transform:uppercase;letter-spacing:2px;text-align:center;
+  background:linear-gradient(180deg,var(--gold1),var(--gold2) 44%,var(--gold3) 70%,var(--gold4));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #2c1708) drop-shadow(0 0 18px rgba(255,170,40,.35))}
+
+.hero{border:3px solid #6d3a11;border-radius:24px;padding:30px 26px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 100% at 50% -10%, rgba(255,200,90,.13), transparent 60%),
+    linear-gradient(135deg, rgba(60,32,10,.94), rgba(20,11,4,.96));
+  box-shadow:0 22px 70px rgba(0,0,0,.7), inset 0 0 0 2px rgba(255,211,110,.22), inset 0 0 60px rgba(0,0,0,.5)}
+.hero:before,.hero:after{content:"";position:absolute;width:44px;height:44px;border:3px solid var(--gold3);opacity:.85;z-index:3}
+.hero:before{top:12px;left:12px;border-right:0;border-bottom:0}
+.hero:after{bottom:12px;right:12px;border-left:0;border-top:0}
+.hero>*{position:relative;z-index:2}
+
+.logo-img{display:block;width:min(100%,860px);max-width:860px;height:auto;margin:6px auto 12px;object-fit:contain;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.85)) drop-shadow(0 0 24px rgba(255,170,40,.28))}
+
+.tag{display:inline-block;background:linear-gradient(180deg,#b03327,#7c160f);color:#ffe6bd;padding:8px 18px;border-radius:3px;
+  transform:rotate(-3deg);border:1px solid #5a120c;text-transform:uppercase;font-weight:900;letter-spacing:2px;
+  box-shadow:0 4px 0 #3a1c08, inset 0 0 0 1px rgba(255,210,140,.3)}
+
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch;margin-top:22px}
+
+.card{color:#2a1507;border:3px solid #6b3c14;border-radius:18px;padding:22px;position:relative;
+  background:linear-gradient(180deg,#efd7a3,#d2a85a);
+  box-shadow:0 12px 0 rgba(0,0,0,.25), inset 0 0 24px rgba(120,70,20,.25), inset 0 2px 0 rgba(255,255,255,.4)}
+.card.dark{background:linear-gradient(180deg,#2c1808,#140a04);color:#ffe6b1;border-color:#8c591e;
+  box-shadow:0 12px 0 rgba(0,0,0,.4), inset 0 0 26px rgba(0,0,0,.6)}
+.card h2,.card h3{margin:0 0 10px;text-transform:uppercase;letter-spacing:.5px;color:#5e2f0c;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.card.dark h2,.card.dark h3{color:var(--gold2);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+
+.input{width:100%;padding:15px;border:3px solid #784213;background:#fff3cf;color:#2a1507;border-radius:12px;margin:10px 0 14px;font-weight:800;box-shadow:inset 0 2px 6px rgba(90,40,0,.3)}
+.input:focus{outline:none;border-color:var(--gold3);box-shadow:0 0 0 3px rgba(255,200,80,.35)}
+
+.btn{border:0;border-radius:12px;color:#2a1404;font-weight:900;text-transform:uppercase;letter-spacing:1px;padding:14px 20px;cursor:pointer;transition:.12s;
+  background:linear-gradient(180deg,var(--gold1) 0%,var(--gold2) 45%,var(--gold3) 70%,var(--gold4) 100%);
+  box-shadow:0 6px 0 #5e3a0c, 0 8px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.7);
+  text-shadow:0 1px 0 rgba(255,240,190,.6)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #5e3a0c, inset 0 2px 5px rgba(0,0,0,.3)}
+.btn.secondary{background:linear-gradient(180deg,#efdcb0,#9a6d34);box-shadow:0 5px 0 #4b2e0c,0 6px 10px rgba(0,0,0,.4)}
+.btn.danger{background:linear-gradient(180deg,#e6805a,#8c1e14);color:#fff0d4;box-shadow:0 5px 0 #4b1109,0 6px 10px rgba(0,0,0,.4);text-shadow:0 1px 0 rgba(0,0,0,.3)}
+
+.hud{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:linear-gradient(180deg, rgba(26,14,6,.96), rgba(18,9,3,.9));border-bottom:2px solid var(--gold4);box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.progress{height:16px;background:#2c1507;border:1px solid var(--gold4);border-radius:99px;overflow:hidden;min-width:180px;flex:1;max-width:390px;box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#9a211a,var(--gold2),#76b85c);box-shadow:0 0 10px rgba(255,200,80,.5)}
+.hud-pill{background:linear-gradient(180deg,#3e2009,#271207);border:1px solid var(--gold4);border-radius:99px;padding:8px 14px;color:#ffe5aa;font-weight:900;box-shadow:inset 0 0 0 1px rgba(255,210,120,.15)}
+
+.lab-wrap{display:grid;grid-template-columns:1fr 330px;gap:18px;margin-top:18px}
+.scene{color:#271307;border:4px solid #57300f;border-radius:22px;padding:22px;min-height:540px;position:relative;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255,230,170,.5), transparent 60%),
+    linear-gradient(180deg,#ecd29a,#bd8338);
+  box-shadow:0 20px 60px rgba(0,0,0,.5), inset 0 0 30px rgba(120,70,20,.35), inset 0 3px 0 rgba(255,255,255,.35)}
+.scene h2{font-size:clamp(26px,4vw,42px);margin:0 0 8px;text-transform:uppercase;letter-spacing:1px;color:#3a1605;text-shadow:0 1px 0 rgba(255,255,255,.4),0 -1px 0 rgba(0,0,0,.25)}
+.terminal{background:#0e0904;color:#ffd98a;border:2px solid var(--gold4);border-radius:12px;padding:14px;font-family:Consolas,monospace;white-space:pre-wrap;min-height:150px;margin:14px 0;
+  box-shadow:inset 0 0 26px #000, 0 0 0 1px rgba(255,200,90,.1);text-shadow:0 0 6px rgba(255,180,60,.25)}
+.actions{display:grid;gap:10px;margin-top:12px}
+.choice{text-align:left;border:2px solid #7a4717;border-radius:12px;padding:13px 14px;color:#2a1507;cursor:pointer;font-weight:800;min-height:56px;transition:.1s;
+  background:linear-gradient(180deg,#f6e0ad,#e6c882);box-shadow:0 3px 0 rgba(90,45,0,.25), inset 0 1px 0 rgba(255,255,255,.5)}
+.choice:hover{transform:translateY(-1px);filter:brightness(1.03)}
+.choice.selected{outline:3px solid var(--gold3);background:linear-gradient(180deg,#ffe9b6,#f3d089);box-shadow:0 0 0 3px rgba(255,200,80,.3)}
+.choice.good{background:linear-gradient(180deg,#cfe7b5,#aacb86)}
+.choice.bad{background:linear-gradient(180deg,#efb0a0,#d98a78)}
+.side{display:flex;flex-direction:column;gap:12px}
+.inventory{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.artifact{border:2px dashed var(--gold4);border-radius:12px;padding:12px;text-align:center;filter:grayscale(1);opacity:.5;transition:.2s;
+  background:linear-gradient(180deg,#2e1a09,#1a0d04)}
+.artifact.on{filter:none;opacity:1;border-style:solid;background:linear-gradient(180deg,#5a3210,#3a1d08);box-shadow:0 0 14px rgba(255,190,60,.4), inset 0 0 12px rgba(255,200,90,.2)}
+.bottom-controls{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(180deg,rgba(35,16,5,.85),#120802);border-top:2px solid var(--gold4);box-shadow:0 -6px 20px rgba(0,0,0,.5)}
+.cert-stage{background:#0e0904;border:4px solid var(--gold4);border-radius:22px;padding:16px;overflow:auto;text-align:center;box-shadow:inset 0 0 30px #000}
+#certCanvas{max-width:100%;height:auto;border-radius:12px;box-shadow:0 20px 70px #000, 0 0 0 1px rgba(255,200,90,.25)}
+.audioPanel{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.small{font-size:.92rem;opacity:.9}.ok{color:#173d1b;font-weight:900}.fail{color:#8f140e;font-weight:900}
+.badge{display:inline-block;padding:6px 12px;border-radius:99px;color:#2a1404;font-weight:900;letter-spacing:1px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold4));box-shadow:0 2px 0 #5e3a0c, inset 0 1px 0 rgba(255,255,255,.5);text-shadow:0 1px 0 rgba(255,240,190,.5)}
+
+/* ---- Real expedition relics (Met Open Access, Public Domain) ---- */
+.relics-title{margin:28px 0 6px;text-align:center;text-transform:uppercase;letter-spacing:2px;font-size:1.5rem}
+.relics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+figure.relic{position:relative;margin:0;border:3px solid #6b3c14;border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,#2a1808,#140a04);box-shadow:0 12px 30px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,210,120,.18)}
+figure.relic img{display:block;width:100%;height:230px;object-fit:cover;transition:.35s;
+  filter:sepia(.28) saturate(1.05) contrast(1.03) brightness(.96)}
+figure.relic:hover img{filter:sepia(.05) saturate(1.15) brightness(1.04);transform:scale(1.04)}
+figure.relic figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;color:#ffe6b1;font-size:.85rem;font-weight:700;letter-spacing:.3px;
+  background:linear-gradient(0deg,rgba(10,5,2,.92),rgba(10,5,2,0))}
+figure.relic:after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.6);background:radial-gradient(circle at 50% 30%, transparent 60%, rgba(0,0,0,.35))}
+figure.relic .ph,figure.relic-side .ph{display:none}
+figure.noimg img{display:none}
+figure.relic.noimg .ph{display:flex;align-items:center;justify-content:center;height:230px;color:#d9b072;font-style:italic;text-align:center;padding:14px;
+  background:repeating-linear-gradient(45deg,#241407 0 12px,#1a0e05 12px 24px)}
+figure.relic-side{position:relative;margin:8px 0 0;border:2px solid #6b3c14;border-radius:12px;overflow:hidden}
+figure.relic-side img{display:block;width:100%;height:150px;object-fit:cover;filter:sepia(.3) brightness(.92) contrast(1.05)}
+figure.relic-side figcaption{position:absolute;bottom:0;left:0;right:0;padding:6px 8px;font-size:.75rem;color:#ffe0a8;background:linear-gradient(0deg,rgba(10,5,2,.9),transparent)}
+figure.relic-side.noimg .ph{display:flex;align-items:center;justify-content:center;height:150px;color:#d9b072;font-style:italic;
+  background:repeating-linear-gradient(45deg,#241407 0 12px,#1a0e05 12px 24px)}
+.credits{margin:16px auto 0;text-align:center;font-size:.78rem;opacity:.6;max-width:780px}
+
+@media(max-width:860px){
+  .grid,.lab-wrap{grid-template-columns:1fr}
+  .side{order:-1}
+  .scene{min-height:auto}
+  .screen{padding-bottom:150px}
+  .logo-img{max-width:100%;margin-top:4px}
+  .relics{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<audio id="bgAudio" loop preload="auto" src="assets/audio-63500670dfa3.mp3"></audio>
+<audio id="clickAudio" preload="auto"></audio>
+<section id="start" class="screen active"><div class="shell hero">
+  <div class="tag">Be Safe Academy apresenta</div>
+  <img class="logo-img" src="assets/logo-f98320b44b18.png" alt="The Lost Network" />
+  <h1>Indiana Jones Edition</h1>
+  <p>Um lab mão na massa de entrevista técnica: você vai investigar falhas reais de rede, interpretar evidências e aplicar correções como se estivesse numa expedição dentro de uma infraestrutura corporativa.</p>
+  <div class="grid">
+    <div class="card">
+      <h2>Missão</h2>
+      <p>Recuperar o <b>Golden Router of Atlantis</b> resolvendo incidentes de DNS, VLAN, DHCP, roteamento, firewall, VPN e análise de pacotes.</p>
+      <p><b>Regra:</b> só recebe certificado quem acertar pelo menos <span class="fail">70%</span>.</p>
+      <p class="small">As atividades não são quiz puro: você seleciona comandos, corrige configurações, organiza fluxos e interpreta sintomas técnicos.</p>
+    </div>
+    <div class="card dark">
+      <h2>Identificação do explorador</h2>
+      <input id="studentName" class="input" placeholder="Digite o nome do aluno" maxlength="80" />
+      <button class="btn" onclick="startGame()">Entrar no templo</button>
+      <p class="small">O progresso fica salvo neste navegador.</p>
+    </div>
+  
+  <h3 class="relics-title gold-text">Relíquias da expedição</h3>
+  <div class="relics">
+    <figure class="relic"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/544854/1220530/main-image" alt="Pintura de tumba egípcia" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('noimg')" /><div class="ph">Tumba</div><figcaption>Pintura mural &mdash; Tumba de Sebekhotep, Tebas (Din. XVIII)</figcaption></figure>
+    <figure class="relic"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/548645/1146596/main-image" alt="Vaso canopo" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('noimg')" /><div class="ph">Vaso</div><figcaption>Vaso canopo de Manhata &mdash; calcário (Din. XVIII)</figcaption></figure>
+    <figure class="relic"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/553290/1795947/main-image" alt="Relíquia de ouro" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('noimg')" /><div class="ph">Relíquia</div><figcaption>Colar largo de amuletos &mdash; ouro (Din. XVIII)</figcaption></figure>
+  </div>
+  <p class="credits">Imagens reais: The Metropolitan Museum of Art &mdash; Open Access (Domínio Público).</p>
+</div>
+</div></section>
+<section id="game" class="screen"><div class="hud">
+  <div class="hud-pill" id="playerHud">Explorador</div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="hud-pill" id="scoreHud">0/6</div>
+  <div class="hud-pill" id="timerHud">02:00</div>
+  <div class="audioPanel"><button class="btn secondary" onclick="toggleMute()">Mute</button><button class="btn secondary" onclick="vol(-.1)">-</button><button class="btn secondary" onclick="vol(.1)">+</button></div>
+</div><div class="shell lab-wrap">
+  <main class="scene"><span class="badge" id="labTag">Sala 1</span><h2 id="labTitle"></h2><p id="labStory"></p><div class="terminal" id="evidence"></div><div class="actions" id="actions"></div><p id="feedback"></p></main>
+  <aside class="side"><div class="card dark"><h3>Mochila de artefatos</h3><div class="inventory" id="inventory"></div></div><div class="card dark"><h3>Como passar</h3><p>Você precisa de 70%. Cada sala vale um artefato. Leia a evidência como numa entrevista técnica: a resposta mais correta é a que resolve a causa-raiz, não só o sintoma.</p></div><div class="card dark"><h3>Relíquia em foco</h3><figure class="relic-side"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/553290/1795947/main-image" alt="Colar de ouro" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('noimg')" /><div class="ph">Relíquia</div><figcaption>Colar de ouro &mdash; Met (Domínio Público)</figcaption></figure></div></aside>
+</div></section>
+<section id="result" class="screen"><div class="shell hero"><img class="logo-img" src="assets/logo-f98320b44b18.png" alt="The Lost Network" /><div id="resultText" class="card"></div><figure class="relic" style="max-width:520px;margin:18px auto 0"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/544854/1220530/main-image" alt="Pintura de tumba" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('noimg')" /><div class="ph">Tumba</div><figcaption>Tesouro recuperado &mdash; Met (Domínio Público)</figcaption></figure><div class="cert-stage"><canvas id="certCanvas" width="1536" height="1024"></canvas></div></div></section>
+<div class="bottom-controls" id="bottomControls" style="display:none"><button class="btn secondary" onclick="prevLab()">Voltar</button><button class="btn" onclick="commitLab()">Aplicar correção</button><button class="btn danger" onclick="resetGame()">Refazer</button></div>
+<script>
+const CERT_IMG='assets/certificate-04c1ffe050b2.png';
+const PASS=70; let name='', current=0, score=0, timer=null, seconds=120;
+const artifacts=['Chave DNS','Ídolo VLAN','Mapa DHCP','Bússola Routing','Selo Firewall','Relíquia VPN'];
+const labs=[
+{title:'O Templo do DNS Perdido',story:'Os usuários conseguem acessar 8.8.8.8, mas não conseguem abrir intranet.besafe.local. A missão é provar se o problema está em resolução de nomes antes de mexer em firewall.',evidence:'ping 8.8.8.8  -> replies ok\nping intranet.besafe.local -> could not find host\nipconfig /all -> DNS Server: 10.10.10.53\nnslookup intranet.besafe.local 10.10.10.53 -> NXDOMAIN',type:'multi',need:['nslookup','zone'],options:[['rota','Testar rota padrão e latência até o gateway antes de alterar escopo de DNS.'],['nslookup','Consultar o nome diretamente no DNS configurado e comparar com outro resolvedor interno.'],['cache','Limpar cache local de DNS no endpoint e repetir o acesso pelo navegador.'],['zone','Validar zona/registro A ou CNAME no servidor DNS autoritativo da rede.']]},
+{title:'As Catacumbas da VLAN',story:'Um notebook foi trocado de sala. Ele pega link físico, mas não comunica com o servidor do setor. Você precisa corrigir a porta, não criar uma gambiarra.',evidence:'interface Gi1/0/18\n description Sala Tesouro\n switchport mode access\n switchport access vlan 30\n spanning-tree portfast\n status: connected\nSetor correto: VLAN 20 / Rede 10.20.20.0/24',type:'single',need:['vlan20'],options:[['trunk','Converter a porta para trunk permitindo VLANs 20 e 30 para manter flexibilidade.'],['vlan20','Alterar a porta de acesso para VLAN 20 e confirmar MAC aprendida na VLAN correta.'],['static','Configurar IP estático no notebook dentro da rede antiga para testar conectividade.'],['route','Adicionar rota no gateway para encaminhar pacotes entre VLAN 30 e VLAN 20.']]},
+{title:'O Rio DHCP de DORA',story:'A estação liga, mas recebe APIPA. Organize a sequência correta para explicar ao entrevistador onde o fluxo quebrou.',evidence:'Cliente: 169.254.44.10\nSwitch: porta ativa na VLAN correta\nServidor DHCP: escopo 10.20.20.0/24 ativo\nCaptura: Discover sai do cliente, Offer não retorna',type:'order',need:['Discover','Offer','Request','Ack'],options:[['Ack','DHCP Ack'],['Request','DHCP Request'],['Offer','DHCP Offer'],['Discover','DHCP Discover']]},
+{title:'A Ponte Quebrada do Routing',story:'A rede local funciona, DNS resolve, mas o sistema remoto não responde. O traceroute morre sempre após o firewall da borda.',evidence:'traceroute app.parceiro.com\n1 10.20.20.1\n2 172.16.0.1\n3 * * *\nFirewall log: allowed outbound 443\nTabela de rotas: rota default aponta para link backup indisponível',type:'single',need:['routefix'],options:[['dnsfix','Trocar o DNS do cliente para resolver o FQDN por outro caminho de saída.'],['routefix','Corrigir a rota default ou métrica para enviar o tráfego pelo link ativo.'],['mtu','Reduzir MTU da estação e retestar a aplicação por HTTPS com payload menor.'],['proxy','Forçar proxy no navegador para mascarar a indisponibilidade do próximo salto.']]},
+{title:'A Câmara do Firewall Dourado',story:'O servidor web interno está saudável. A publicação externa não abre. Você deve escolher a correção que fecha o diagnóstico completo.',evidence:'Servidor 10.50.1.25:443 OK internamente\nVIP público 200.10.10.25:443 sem resposta externa\nRegra de entrada existe para HTTPS\nNAT destination aponta para 10.50.1.52',type:'single',need:['nat'],options:[['nat','Corrigir o DNAT para o IP real 10.50.1.25 e validar política de entrada.'],['ssl','Renovar o certificado TLS antes de testar conectividade TCP no VIP público.'],['server','Reiniciar o serviço web, pois a aplicação pode estar recusando conexões externas.'],['client','Limpar cache do navegador e testar por janela anônima fora da rede interna.']]},
+{title:'O Guardião da VPN',story:'O túnel sobe fase 1, mas a comunicação entre redes não acontece. Você precisa achar a causa provável para entrevista técnica.',evidence:'IKE Phase 1: established\nIPsec SA: no matching proxy-id\nLocal subnet configurada: 10.10.0.0/16\nRemota esperada pelo parceiro: 10.10.20.0/24',type:'single',need:['proxyid'],options:[['psk','Trocar a pre-shared key, pois fase 2 depende da mesma credencial da fase 1.'],['proxyid','Ajustar seletores/proxy-ID para casar exatamente as sub-redes negociadas.'],['dns','Criar registro DNS interno para o parceiro resolver nomes pela VPN.'],['natvpn','Habilitar NAT de saída para esconder a rede local atrás do firewall.']]},
+];
+let state={answers:[],earned:[]};
+function beep(freq=520,dur=.06){try{const ctx=new AudioContext();const o=ctx.createOscillator();const g=ctx.createGain();o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);g.gain.value=.06;o.start();setTimeout(()=>{o.stop();ctx.close()},dur*1000)}catch(e){}}
+function startGame(){name=document.getElementById('studentName').value.trim(); if(!name){alert('Digite o nome do aluno para começar.');return}; document.getElementById('bgAudio').volume=.35; document.getElementById('bgAudio').play().catch(()=>{}); state=JSON.parse(localStorage.getItem('lostNetworkState')||'{"answers":[],"earned":[]}'); current=state.current||0; score=state.score||0; show('game'); document.getElementById('bottomControls').style.display='flex'; renderLab();}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function save(){state.current=current;state.score=score;state.name=name;localStorage.setItem('lostNetworkState',JSON.stringify(state))}
+function renderInventory(){const el=document.getElementById('inventory');el.innerHTML=artifacts.map((a,i)=>`<div class="artifact ${state.earned?.includes(i)?'on':''}">${state.earned?.includes(i)?'🏺':'⬚'}<br>${a}</div>`).join('')}
+function renderLab(){clearInterval(timer);seconds=120;timer=setInterval(tick,1000); const lab=labs[current]; document.getElementById('playerHud').textContent=name; document.getElementById('scoreHud').textContent=`${score}/${labs.length}`; document.getElementById('bar').style.width=((current)/labs.length*100)+'%'; document.getElementById('labTag').textContent=`Sala ${current+1} de ${labs.length}`; document.getElementById('labTitle').textContent=lab.title; document.getElementById('labStory').textContent=lab.story; document.getElementById('evidence').textContent=lab.evidence; document.getElementById('feedback').textContent=''; renderInventory(); const act=document.getElementById('actions'); act.innerHTML=''; let ans=state.answers[current]||[]; lab.options.forEach(([key,text],idx)=>{const b=document.createElement('button'); b.className='choice '+(ans.includes(key)?'selected':''); b.innerHTML=lab.type==='order'?`<b>${idx+1}.</b> ${text}`:text; b.onclick=()=>selectOption(key); act.appendChild(b)}); if(lab.type==='order'){const hint=document.createElement('p');hint.className='small';hint.textContent='Clique nos blocos na ordem correta do fluxo. Clique novamente para remover.';act.prepend(hint)} }
+function selectOption(key){beep(); const lab=labs[current]; let ans=state.answers[current]||[]; if(lab.type==='single') ans=[key]; else if(lab.type==='multi') ans=ans.includes(key)?ans.filter(x=>x!==key):[...ans,key]; else if(lab.type==='order') ans=ans.includes(key)?ans.filter(x=>x!==key):[...ans,key]; state.answers[current]=ans; save(); renderLab();}
+function commitLab(){const lab=labs[current]; const ans=state.answers[current]||[]; let ok=false; if(lab.type==='single') ok=ans[0]===lab.need[0]; if(lab.type==='multi') ok=lab.need.every(x=>ans.includes(x)) && ans.length===lab.need.length; if(lab.type==='order') ok=JSON.stringify(ans)===JSON.stringify(lab.need); document.querySelectorAll('.choice').forEach(btn=>{}); const fb=document.getElementById('feedback'); if(ok){if(!state.earned.includes(current)){state.earned.push(current);score++} fb.innerHTML='<b class="ok">Artefato recuperado.</b> Você tratou causa-raiz, evidência e correção.'; beep(850,.1)} else {fb.innerHTML='<b class="fail">A armadilha disparou.</b> Releia a evidência: a melhor resposta precisa explicar a causa-raiz, não só um teste genérico.'; beep(180,.15)} save(); setTimeout(()=>{ if(current<labs.length-1){current++;save();renderLab()} else finish() },900)}
+function prevLab(){if(current>0){current--;save();renderLab()}}
+function tick(){seconds--; const m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0'); document.getElementById('timerHud').textContent=m+':'+s; if(seconds<=0){clearInterval(timer);commitLab()}}
+function finish(){clearInterval(timer);document.getElementById('bottomControls').style.display='none'; const pct=Math.round(score/labs.length*100); show('result'); document.getElementById('resultText').innerHTML=`<h2>${pct>=PASS?'Missão concluída':'Missão incompleta'}</h2><p>Resultado: <b>${pct}%</b>. Mínimo para certificado: <b>${PASS}%</b>.</p>${pct>=PASS?'<button class="btn" onclick="downloadCert()">Baixar certificado PNG</button>':'<button class="btn danger" onclick="resetGame()">Refazer expedição</button>'}`; if(pct>=PASS) drawCert();}
+
+const CERT_SALT_TEXT='BSA_THE_LOST_NETWORK_2026';
+function utf8(s){return new TextEncoder().encode(s)}
+function xorWithSalt(data,salt){const out=new Uint8Array(data.length);for(let i=0;i<data.length;i++)out[i]=data[i]^salt[i%salt.length];return out}
+function rotr(x,n){return (x>>>n)|(x<<(32-n))}
+function blake2sHex(input,saltInput){
+  const IV=new Uint32Array([0x6A09E667,0xBB67AE85,0x3C6EF372,0xA54FF53A,0x510E527F,0x9B05688C,0x1F83D9AB,0x5BE0CD19]);
+  const SIG=[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],[14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3],[11,8,12,0,5,2,15,13,10,14,3,6,7,1,9,4],[7,9,3,1,13,12,11,14,2,6,5,10,4,0,15,8],[9,0,5,7,2,4,10,15,14,1,11,12,6,8,3,13],[2,12,6,10,0,11,8,3,4,13,7,5,15,14,1,9],[12,5,1,15,14,13,4,10,0,7,6,3,9,2,8,11],[13,11,7,14,12,1,3,9,5,0,15,4,8,6,2,10],[6,15,14,9,11,3,0,8,12,2,13,7,1,4,10,5],[10,2,8,4,7,6,1,5,15,11,9,14,3,12,13,0]];
+  const h=new Uint32Array(IV); h[0]^=0x01010020;
+  const salt=new Uint8Array(8); salt.set(saltInput.slice(0,8));
+  const dvS=new DataView(salt.buffer); h[4]^=dvS.getUint32(0,true); h[5]^=dvS.getUint32(4,true);
+  let t0=0,t1=0;
+  function G(v,a,b,c,d,x,y){v[a]=(v[a]+v[b]+x)>>>0;v[d]=rotr(v[d]^v[a],16);v[c]=(v[c]+v[d])>>>0;v[b]=rotr(v[b]^v[c],12);v[a]=(v[a]+v[b]+y)>>>0;v[d]=rotr(v[d]^v[a],8);v[c]=(v[c]+v[d])>>>0;v[b]=rotr(v[b]^v[c],7)}
+  function compress(block,last){const m=new Uint32Array(16),v=new Uint32Array(16);const dv=new DataView(block.buffer,block.byteOffset,64);for(let i=0;i<16;i++)m[i]=dv.getUint32(i*4,true);v.set(h);v.set(IV,8);v[12]^=t0;v[13]^=t1;if(last)v[14]^=0xFFFFFFFF;for(let r=0;r<10;r++){const s=SIG[r];G(v,0,4,8,12,m[s[0]],m[s[1]]);G(v,1,5,9,13,m[s[2]],m[s[3]]);G(v,2,6,10,14,m[s[4]],m[s[5]]);G(v,3,7,11,15,m[s[6]],m[s[7]]);G(v,0,5,10,15,m[s[8]],m[s[9]]);G(v,1,6,11,12,m[s[10]],m[s[11]]);G(v,2,7,8,13,m[s[12]],m[s[13]]);G(v,3,4,9,14,m[s[14]],m[s[15]])}for(let i=0;i<8;i++)h[i]^=v[i]^v[i+8]}
+  let off=0;while(input.length-off>64){const b=input.slice(off,off+64);t0=(t0+64)>>>0;if(t0===0)t1++;compress(b,false);off+=64}
+  const last=new Uint8Array(64);last.set(input.slice(off));t0=(t0+input.length-off)>>>0;if(t0<input.length-off)t1++;compress(last,true);
+  const out=new Uint8Array(32),dvO=new DataView(out.buffer);for(let i=0;i<8;i++)dvO.setUint32(i*4,h[i],true);return [...out].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+async function hashText(t){const salt=utf8(CERT_SALT_TEXT);return blake2sHex(xorWithSalt(utf8(t),salt),salt).slice(0,32)}
+async function drawCert(){const canvas=document.getElementById('certCanvas'),ctx=canvas.getContext('2d'),img=new Image(); img.onload=async()=>{ctx.drawImage(img,0,0,1536,1024); const date=new Date().toLocaleDateString('pt-BR'); const h=await hashText(name+date+score+'THE_LOST_NETWORK'); ctx.fillStyle='#2b1407'; ctx.textAlign='center'; ctx.font='bold 48px Georgia'; wrapText(ctx,name,768,442,700,54); ctx.textAlign='left'; ctx.font='bold 30px Georgia'; ctx.fillText(date,600,858); ctx.font='bold 21px Consolas'; wrapText(ctx,h,850,858,300,26); }; img.src=CERT_IMG;}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){const words=text.split(' ');let line='';for(let n=0;n<words.length;n++){let test=line+words[n]+' ';if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,y);line=words[n]+' ';y+=lineHeight}else line=test}ctx.fillText(line,x,y)}
+function downloadCert(){const a=document.createElement('a');a.download='be-safe-academy-the-lost-network-certificado.png';a.href=document.getElementById('certCanvas').toDataURL('image/png');a.click()}
+function resetGame(){localStorage.removeItem('lostNetworkState');location.reload()}
+function toggleMute(){const a=document.getElementById('bgAudio');a.muted=!a.muted;beep()}
+function vol(delta){const a=document.getElementById('bgAudio');a.volume=Math.max(0,Math.min(1,a.volume+delta));beep()}
+window.addEventListener('load',()=>{const old=JSON.parse(localStorage.getItem('lostNetworkState')||'null'); if(old?.name){document.getElementById('studentName').value=old.name}});
+</script>
+</body></html>
